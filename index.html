@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>投資概覽（分享版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --surface2:#f4f7fb; --ink:#101828; --muted:#475467;
+  --line:#dbe2ec; --navy:#0b2341; --red:#c8102e; --up:#c8102e; --down:#0a7d4f;
+  --link:#123a6b; --shadow:0 14px 36px rgba(11,35,65,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a111e; --surface:#111c2e; --surface2:#16243a; --ink:#edf2f9; --muted:#c3cede;
+    --line:#263650; --navy:#dbeafe; --red:#ff5a6e; --up:#ff5a6e; --down:#34d399;
+    --link:#8fc1ff; --shadow:0 14px 36px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+  padding:28px 18px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+main{
+  max-width:860px; margin:0 auto; background:var(--surface);
+  border:1px solid var(--line); border-top:6px solid var(--red);
+  border-radius:18px; box-shadow:var(--shadow);
+  padding:clamp(24px,5vw,44px);
+}
+.snapshot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.snapshot .tag{background:var(--navy);color:#fff;font-weight:700;border-radius:999px;padding:2px 12px;font-size:.85rem}
+@media (prefers-color-scheme: dark){ .snapshot .tag{background:#1d3a5f;color:#dbeafe} }
+h1{font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:1.3;font-weight:900;color:var(--navy);margin:0 0 16px}
+.lead{font-size:1.06rem;margin:0 0 24px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 8px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.stat .s-name{font-size:.82rem;color:var(--muted);font-weight:700}
+.stat .s-val{font-size:1.12rem;font-weight:900;font-variant-numeric:tabular-nums}
+.stat .s-chg{font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums}
+section{margin-top:36px}
+h2{font-size:1.35rem;font-weight:900;color:var(--navy);margin:0 0 4px;padding-bottom:8px;border-bottom:2px solid var(--red)}
+h3{font-size:1.08rem;font-weight:900;margin:22px 0 10px}
+h4{font-size:1rem;font-weight:700;margin:0}
+.sec-note{color:var(--muted);font-size:.9rem;margin:6px 0 14px}
+ol.summary{margin:14px 0 0;padding:0;list-style:none;counter-reset:sum}
+ol.summary li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.summary li:last-child{border-bottom:none}
+ol.summary .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px}
+ol.summary p{margin:0}
+.table-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface2);color:var(--muted);font-size:.85rem;font-weight:700}
+tbody tr:last-child td{border-bottom:none}
+tr.hl td{background:var(--surface2);font-weight:700}
+.r{text-align:right}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up);font-weight:700}
+.down{color:var(--down);font-weight:700}
+.flat{color:var(--muted)}
+.foot-note{color:var(--muted);font-size:.92rem;margin:12px 0 0}
+.macro-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.macro-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.country{background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.verdict{margin-left:auto;font-size:.82rem;font-weight:700;border-radius:999px;padding:1px 10px}
+.v-high{color:var(--up);border:1px solid var(--up)}
+.v-low{color:var(--down);border:1px solid var(--down)}
+.v-ok{color:var(--muted);border:1px solid var(--line)}
+.macro-meta{color:var(--muted);font-size:.85rem;margin:4px 0 8px}
+.macro-vals{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.95rem}
+.macro-vals strong{font-variant-numeric:tabular-nums}
+.macro-note{margin:8px 0 0;color:var(--muted);font-size:.94rem}
+.commentary p{margin:0 0 12px}
+.event{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.event:last-child{border-bottom:none}
+.event-date{flex:0 0 auto;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums;padding-top:2px}
+.event p{margin:4px 0 0;color:var(--muted)}
+ul.headlines{margin:0;padding:0;list-style:none}
+ul.headlines li{padding:11px 0;border-bottom:1px solid var(--line)}
+ul.headlines li:last-child{border-bottom:none}
+.hl-zh{display:block;margin-top:2px;color:var(--muted);font-size:.92rem;font-weight:500}
+.hl-meta{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+a{color:var(--link);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a:hover{text-decoration:underline}
+ul.sources{margin:14px 0 0;padding-left:1.2em}
+ul.sources li{margin-bottom:6px;font-size:.94rem}
+.disclaimer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.9rem}
+.disclaimer p{margin:0 0 8px}
+@media (max-width:640px){
+  body{padding:16px 12px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  main{border-radius:14px;padding:24px 18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:last-child{grid-column:span 2}
+  table{font-size:.88rem}
+  th,td{padding:8px 8px}
+  .verdict{margin-left:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="snapshot">
+    <span class="tag">市場快照</span>
+    <span>資料更新：2026-12-25 07:47（台北時間）</span>
+    <span>週五晨間版</span>
+  </div>
+
+  <h1>川普將簽晶片法案費半跌，標普500漲0.71%</h1>
+
+  <p class="lead">12月24日聖誕夜前縮短交易時段，美中貿易休戰延長至2027年7月10日，帶動標普500漲0.71%至7,430.93點、那斯達克漲0.63%至25,187.15點，台股同日亦大漲2.06%至38,040.02點。不過，川普表明將簽署限制先進AI晶片輸中的法案，費城半導體逆勢跌0.90%，英特爾、美光與超微均跌逾1%，輝達則漲0.72%至141.83美元。本週標普500與那斯達克分別漲3.26%與3.14%，費半卻跌4.29%；今日美歐市場因聖誕節休市，投資人轉向關注日本東京CPI、失業率，以及法案簽署和中國回應。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="s-name">台股加權指數</div><div class="s-val">38,040.02</div><div class="s-chg up">▲ 2.06%</div></div>
+    <div class="stat"><div class="s-name">那斯達克</div><div class="s-val">25,187.15</div><div class="s-chg up">▲ 0.63%</div></div>
+    <div class="stat"><div class="s-name">標普500</div><div class="s-val">7,430.93</div><div class="s-chg up">▲ 0.71%</div></div>
+    <div class="stat"><div class="s-name">美國10年期殖利率</div><div class="s-val">5.028%</div><div class="s-chg">站上 5%</div></div>
+    <div class="stat"><div class="s-name">VIX恐慌指數</div><div class="s-val">14.82</div><div class="s-chg down">▼ 5.49%</div></div>
+  </div>
+
+  <section>
+    <h2>今日重點總結</h2>
+    <p class="sec-note">2026-12-25（週五）</p>
+    <ol class="summary">
+      <li><span class="no">1</span><p>川普12月24日向NBC表示不會否決、將簽署AI晶片出口法案，該法案將禁止輝達較先進的Blackwell晶片銷往中國並要求晶片位置驗證，消息使費城半導體收跌0.90%。</p></li>
+      <li><span class="no">2</span><p>台股漲2.06%收38,040.02點，美股道瓊漲0.86%至50,539.15點、標普500漲0.71%至7,430.93點、那斯達克漲0.63%至25,187.15點，成交量僅104.2億股，遠低於20日均量186億股。</p></li>
+      <li><span class="no">3</span><p>美國10年期公債殖利率持穩於5.028%、2年期為4.850%，美元指數跌0.28%至106.064，美元兌新台幣跌0.19%至32.985，黃金漲0.78%至每盎司3,646.7美元，西德州原油跌0.44%至每桶80.93美元，比特幣漲4.82%至49,267.32美元。</p></li>
+      <li><span class="no">4</span><p>今日12月25日美股與多數亞歐市場因聖誕節休市，日本及中國大陸照常交易，焦點在日本東京CPI與失業率，以及川普在1月1日期限前是否正式簽署晶片法案、中國是否反制。</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>主要市場數據</h2>
+    <p class="sec-note">最近交易日收盤為主（美歐台為12月24日，美國為耶誕夜提前收盤；德國、巴西、印尼為12月23日）・紅漲綠跌</p>
+
+    <h3>股票市場</h3>
+    <div class="table-wrap"><table><thead><tr><th>指數</th><th class="r">收盤</th><th class="r">日漲跌</th><th class="r">本週</th></tr></thead><tbody>
+<tr class=hl><td>台灣加權指數</td><td class="r num">38,040.02</td><td class="r num"><span class="up">▲ 2.06%</span></td><td class="r num"><span class="down">▼ 0.59%</span></td></tr>
+<tr><td>韓國綜合指數</td><td class="r num">5,246.43</td><td class="r num"><span class="up">▲ 0.44%</span></td><td class="r num"><span class="up">▲ 1.80%</span></td></tr>
+<tr><td>日經225</td><td class="r num">60,615.39</td><td class="r num"><span class="up">▲ 0.70%</span></td><td class="r num"><span class="up">▲ 1.42%</span></td></tr>
+<tr class=hl><td>標普500</td><td class="r num">7,430.93</td><td class="r num"><span class="up">▲ 0.71%</span></td><td class="r num"><span class="up">▲ 3.26%</span></td></tr>
+<tr><td>道瓊工業指數</td><td class="r num">50,539.15</td><td class="r num"><span class="up">▲ 0.86%</span></td><td class="r num"><span class="up">▲ 3.20%</span></td></tr>
+<tr><td>那斯達克指數</td><td class="r num">25,187.15</td><td class="r num"><span class="up">▲ 0.63%</span></td><td class="r num"><span class="up">▲ 3.14%</span></td></tr>
+<tr><td>費城半導體</td><td class="r num">9,743.25</td><td class="r num"><span class="down">▼ 0.90%</span></td><td class="r num"><span class="down">▼ 4.29%</span></td></tr>
+<tr><td>羅素2000指數</td><td class="r num">2,701.40</td><td class="r num"><span class="up">▲ 0.47%</span></td><td class="r num"><span class="up">▲ 1.26%</span></td></tr>
+</tbody></table></div>
+
+
+    <h3>債券・匯率・商品</h3>
+    <div class="table-wrap"><table><thead><tr><th>美國公債</th><th class="r">殖利率</th><th class="r">本週變化</th></tr></thead><tbody>
+<tr><td>美國2年期</td><td class="r num">4.850%</td><td class="r num"><span class="up">▲ 18.0 bps</span></td></tr>
+<tr><td>美國10年期</td><td class="r num">5.028%</td><td class="r num"><span class="up">▲ 5.7 bps</span></td></tr>
+<tr><td>美國30年期</td><td class="r num">5.432%</td><td class="r num"><span class="up">▲ 6.8 bps</span></td></tr>
+</tbody></table></div>
+    <p class="foot-note">美國10年期公債殖利率持穩於5.028%、站上5%心理關卡，2年期殖利率本週上升18.0個基點至4.850%。</p>
+    <div style="height:14px"></div>
+    <div class="table-wrap"><table><thead><tr><th>項目</th><th class="r">報價</th><th class="r">日漲跌</th></tr></thead><tbody>
+<tr><td>美元指數（DXY）</td><td class="r num">106.064</td><td class="r num"><span class="down">▼ 0.28%</span></td></tr>
+<tr><td>美元兌新台幣</td><td class="r num">32.985</td><td class="r num"><span class="down">▼ 0.19%</span></td></tr>
+<tr><td>美元兌日圓</td><td class="r num">161.920</td><td class="r num"><span class="up">▲ 0.09%</span></td></tr>
+<tr><td>黃金（美元／盎司）</td><td class="r num">3,646.7</td><td class="r num"><span class="up">▲ 0.78%</span></td></tr>
+<tr><td>西德州原油（美元／桶）</td><td class="r num">80.93</td><td class="r num"><span class="down">▼ 0.44%</span></td></tr>
+<tr><td>比特幣（美元）</td><td class="r num">49,267.32</td><td class="r num"><span class="up">▲ 4.82%</span></td></tr>
+<tr><td>VIX恐慌指數</td><td class="r num">14.82</td><td class="r num"><span class="down">▼ 5.49%</span></td></tr>
+</tbody></table></div>
+    <p class="foot-note">VIX下跌5.49%至14.82，本週累跌27.28%，顯示市場避險情緒持續降溫；標普500本週累漲3.26%、那斯達克累漲3.14%，費半本週則跌4.29%。</p>
+  </section>
+
+  <section>
+    <h2>昨日總經數據・主要國家</h2>
+    <p class="sec-note">最近公佈（12月23–24日）・實際值、市場預期與前值</p>
+    <article class="macro-item">
+      <div class="macro-head"><span class="country">台灣</span><h4>11月工業生產年增率</h4></div>
+      <p class="macro-meta">2026年11月・12/24 公佈</p>
+      <div class="macro-vals"><span>實際 <strong>29.38%</strong></span><span>預期 <strong>—</strong></span><span>前值 <strong>—</strong></span></div>
+      <p class="macro-note">工業生產大幅年增，汽車及零件產出亦年增9.47%，顯示台灣製造業動能仍強。</p>
+    </article>
+    <article class="macro-item">
+      <div class="macro-head"><span class="country">美國</span><h4>11月核心PCE物價指數年增率</h4><span class="verdict v-high">高於預期</span></div>
+      <p class="macro-meta">2026年11月・12/23 公佈</p>
+      <div class="macro-vals"><span>實際 <strong>3.4%</strong></span><span>預期 <strong>3.3%</strong></span><span>前值 <strong>3.3%</strong></span></div>
+      <p class="macro-note">年增率升至三年高點且月增0.2%，遠高於聯準會2%目標，市場估1月再升息1碼機率約85%。</p>
+    </article>
+    <article class="macro-item">
+      <div class="macro-head"><span class="country">美國</span><h4>11月整體PCE物價指數年增率</h4><span class="verdict v-high">高於預期</span></div>
+      <p class="macro-meta">2026年11月・12/23 公佈</p>
+      <div class="macro-vals"><span>實際 <strong>3.8%</strong></span><span>預期 <strong>3.7%</strong></span><span>前值 <strong>3.9%</strong></span></div>
+      <p class="macro-note">月增0.1%符合預期，汽油價格大跌7.9%壓抑月增幅，但年增率仍高於市場預期，且僅較10月修正值小幅回落。</p>
+    </article>
+    <article class="macro-item">
+      <div class="macro-head"><span class="country">美國</span><h4>第3季實質GDP季增年率</h4></div>
+      <p class="macro-meta">2026年第3季・12/23 公佈</p>
+      <div class="macro-vals"><span>實際 <strong>4.3%</strong></span><span>預期 <strong>—</strong></span><span>前值 <strong>—</strong></span></div>
+      <p class="macro-note">成長率維持4.3%，但消費與民間國內需求組成轉弱，亞特蘭大聯準銀行GDPNow估第4季成長僅0.8%。</p>
+    </article>
+    <article class="macro-item">
+      <div class="macro-head"><span class="country">美國</span><h4>11月實質個人消費支出月增率</h4></div>
+      <p class="macro-meta">2026年11月・12/23 公佈</p>
+      <div class="macro-vals"><span>實際 <strong>0.3%</strong></span><span>預期 <strong>—</strong></span><span>前值 <strong>—</strong></span></div>
+      <p class="macro-note">名目消費增0.4%，服務約占增幅五分之四，可支配所得增0.3%，儲蓄率維持4.2%。</p>
+    </article>
+    <article class="macro-item">
+      <div class="macro-head"><span class="country">美國</span><h4>11月核心企業設備訂單月增率</h4></div>
+      <p class="macro-meta">2026年11月・12/23 公佈</p>
+      <div class="macro-vals"><span>實際 <strong>-1.5%</strong></span><span>預期 <strong>—</strong></span><span>前值 <strong>—</strong></span></div>
+      <p class="macro-note">不含國防與飛機的訂單意外萎縮，顯示企業設備投資轉弱，惟此前強勁表現後亦可能屬回吐。</p>
+    </article>
+    <article class="macro-item">
+      <div class="macro-head"><span class="country">美國</span><h4>11月新屋銷售</h4></div>
+      <p class="macro-meta">2026年11月・12/23 公佈</p>
+      <div class="macro-vals"><span>實際 <strong>56.2萬戶（年化）</strong></span><span>預期 <strong>—</strong></span><span>前值 <strong>—</strong></span></div>
+      <p class="macro-note">銷售年減25.8%並降至2022年9月以來低點，庫存達10.1個月，顯示高房貸成本持續壓抑房市。</p>
+    </article>
+    <article class="macro-item">
+      <div class="macro-head"><span class="country">美國</span><h4>初領失業救濟金人數</h4></div>
+      <p class="macro-meta">2026年12月最新一週・12/24 公佈</p>
+      <div class="macro-vals"><span>實際 <strong>18.1萬人</strong></span><span>預期 <strong>—</strong></span><span>前值 <strong>19.3萬人</strong></span></div>
+      <p class="macro-note">較前一週減少1.2萬人，續領人數降至165.2萬人，顯示就業市場仍具韌性，惟州政府系統遭網攻使數據解讀受干擾。</p>
+    </article>
+
+    <h3>評論與展望</h3>
+    <div class="commentary">
+      <p><strong>評論：</strong>美國通膨年增意外上行，核心PCE升至3.4%、高於預期3.3%，整體PCE達3.8%、亦高於預期3.7%，與聯準會2%目標的距離擴大，市場估1月再升息1碼機率約85%。成長面則呈分化，第3季GDP維持4.3%、11月實質消費增0.3%與初領救濟金維持低檔顯示需求與就業仍有支撐，但核心設備訂單跌1.5%、新屋銷售年減25.8%，顯示高利率正壓抑資本支出與房市。台灣工業生產年增29.38%顯示製造動能強勁，整體訊號偏向通膨未退、美國成長放緩風險上升。</p>
+      <p><strong>展望：</strong>下週市場焦點轉向聯準會上次會議紀要，以判斷12月升息後是否可能再緊縮，並關注美國商品貿易餘額、批發庫存、房價與芝加哥PMI等數據。歐洲先看西班牙12月通膨，亞洲則有中國官方PMI、日本工業生產與零售銷售及韓國貿易數據，將牽動對全球製造與AI貿易的評估。在1月26至27日聯準會會議前，若通膨與就業數據續強，市場對再升息的定價可能維持高檔，股債匯波動風險仍需留意。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>今日與接下來重點</h2>
+    <p class="sec-note">聖誕節休市週</p>
+<article class="event"><div class="event-date">12/25</div><div><h4>日本內閣批准2027財年預算</h4><p>預算規模達151.7兆日圓創紀錄，市場關注擴張性財政對日本公債殖利率與日圓的壓力。</p></div></article>
+<article class="event"><div class="event-date">12/25</div><div><h4>日本12月東京CPI與11月失業率</h4><p>日本央行剛升息至1.5%，通膨與就業數據將影響市場對其後續升息時點的判斷。</p></div></article>
+<article class="event"><div class="event-date">12/28</div><div><h4>日本央行12月會議意見摘要</h4><p>摘要可揭示決策官員對持續升息的看法，牽動日圓與亞股資金流向。</p></div></article>
+<article class="event"><div class="event-date">12/30</div><div><h4>聯準會12月會議紀要</h4><p>紀要將說明聯準會升息至4.00%至4.25%的理由及2027年政策路徑，影響美債殖利率與美股估值。</p></div></article>
+<article class="event"><div class="event-date">01/01</div><div><h4>川普簽署或否決AI晶片出口管制法案期限</h4><p>法案涉及禁止向中國銷售先進Blackwell晶片，簽署與中國反制風險將衝擊輝達及台股半導體供應鏈。</p></div></article>
+  </section>
+
+  <section>
+    <h2>頭條新聞</h2>
+    <h3>台灣</h3>
+    <p class="commentary">台灣今日關注首波寒流南下，18縣市明起低溫特報、恐降至6度以下，寒冷將持續到周日。其他焦點包括逾422萬筆台灣病患資料外洩並在暗網兜售，以及普發1萬最快1/26入帳的領取資格與方式。</p>
+    <ul class="headlines">
+<li><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTFAwd3hSWDNnbTJSMkxiSWNEOUtPZXR3MTJEYXVBZldfcTl1RGM5UHJWMGJCUFpGQ09oSENGVHR6MnFVZVFxVlh3X2FBM29UdjE40gFWQVVfeXFMTnkwY0Q5QV9ScDlKVXdjYW9UVFdNTzB5TXdWczQ5b3VHdHgzSE82ZnlQNG84cHh3X29PV0xYay1hWFVTMjVhRzltNjdVYXhKRUlrVm13RFE?oc=5" target="_blank" rel="noopener">冷到周日！首波寒流明南下全台凍番薯 18縣市明起低溫特報恐6度以下</a><span class="hl-meta">UDN・12/24</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMingNBVV95cUxNdnQtNWJsQWpzUnpRd1FjSmNKYkVCZ3BCNWFiV1VmSktIemFIWmtkak82VmMzUnRGX1pHQW9zYm1hTGFrNjF4aTdqWkdXMHZtVFhfaVMxTzdFMkdMczNZQ0VDTmdBdTZDdUNoOUctVmVrSHpuRldZdVJESldnbk4welA2NWFORkNOektrM05HWFU0d3EtRnlGc1V4QmUxTjVxQ3hrMGo4NUI1WjNaVnJ6eWJ3LUFINjJmT3FWczkyYTJLT0lXRmNmZm0ydUhmUEUyUnNDVmwtNU5qMHRRb19wRGhoSnNibjlpTmdGSmlScVdoMjNxOVZQd3ZObnlrUTFsamFDU1NlSUlMWVl1X3ZIMFRsMmE5dWNIaW9GX2RfOGNZZEZVRDM0R25VakcyYVdielJpR1djRkk1cVFWcUhVZWFyeHhHaTdrelIydVl6RW0wMmI0aUJFQmxZdnN3bkRFU3pJcXJjOTJGTm9jT2lLbjhBa0ZVMUJWa1ViMHAzSUU2RXFhSHVFaC01OGdmU3I4clppcE1GcG0zVm5yLXc?oc=5" target="_blank" rel="noopener">不是情侶吵架！男大生撞三重馳援警車亡 真相曝：「5分鐘狂接5通報案」</a><span class="hl-meta">Yahoo新聞・12/24</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE9BOGYzZzlSTHJMcTFXVGZEWDJYZ2lJTzNkVEp4Z1RVN3hFc3BlcFJ6VGIzR3FWT1hURW91d1ZBYlpzUklTcHJxdFBCY2pSb24x0gFWQVVfeXFMTXNPMjhfNnVFOGh5MTEzTGtQUG0tbkYxUTZLaW9fUURveVk0cUYyeG9YZkxGZHFqVzViazFtWTdjZVlXUjNwX19ZcUZGb2p5Vm53bWVOaHc?oc=5" target="_blank" rel="noopener">暗網兜售 逾422萬筆台灣病患資料外洩</a><span class="hl-meta">udn・12/25</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBWWG5FbVAtaU10OVdsS3FyRU40OTR4LTV2ZE1qaU5zclpmUS0weTVqZEhGbU01ZGExNlA1c3ZZbTgtcGk4QWItNTU2ek16VnhadmIxcGtZMS1tNzdSNDVEQnFRY19mRknSAWxBVV95cUxOV1BBRkVneEFVUUNFdGtBYU96UjVQNGZ6SnNkUFBQckFzR2VTMG9SNWZoUzZscWFBNHB4QW9EcWJKYWtVNUhrbUVXU0xnd2djYWpyMW40NTd5azZXUVhnUTliZEdrTTNFeHZ3Skg?oc=5" target="_blank" rel="noopener">新加坡快速公路爆追截 警察擊斃巴士司機</a><span class="hl-meta">BBC・12/24</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE43SGJEZU5ZcmdTYXgzektMczBkMElkVHhxcEhmRFpiSG1PZEFkalJVeDNnSjhBV2FwNU1pTlk4SWc5NGxoNXNMakthTTVaUzJkTmhRUUdsbGF3VUV3YTJ30gFkQVVfeXFMTVNhcHZWUlhTMXVSZ0hHc0NPc29PNkIxQVRlSTl3UDJ2VlNqWEVfRHNNeWNWcVB6QXJTbEY3OTFGQVFLYV95Z3FSZU1tWWlWcWNtdGN0OHJUTTg3YTJuUnlGcFdzMA?oc=5" target="_blank" rel="noopener">普發1萬最快1/26入帳 領取資格、方式懶人包一次看懂</a><span class="hl-meta">自由財經・12/24</span></li>
+</ul>
+    <h3>美國</h3>
+    <p class="commentary">美國今日焦點是平安夜風暴侵襲東岸，數百班航班取消、數千班延誤，麻薩諸塞州各地道路也因倒樹封閉。其他重要消息包括川普表示未來幾週將弄清楚是否對古巴採取軍事行動，以及針對Bend校園槍手母親提起的1億美元訴訟。</p>
+    <ul class="headlines">
+<li><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPUFNYR0xnWFBDQzN2MGQ5U3BQek43T3N0M0N3UmlUallWdkl4MlhLQWpLMDZpRnNUdHBtV0ZyX043ZE85QlFzRmJDT2JfY1NYVWh6Y21ScU1OYVJnS2ZBb2dxRkF2ZXhWNXFiM3dkYnpLajMwbi1WWmQ2QjAyVDcwSFdpSzVzUThRZmpJZ0xOaC1FRGdIT1ZUclgtVGrSAaIBQVVfeXFMT09wNkx1cHp5bGQyN24tUFpYVEhvb29OaHNHUHVka2ViYk44TU82eWduT2s3WTNWWHNzdTJ0TUE3STVKeXltVmt1bnpfTVdTeGszOWd1bzA2Vm1YbldkVFc4ckpnV2pmbTdiYnNjN3E1cG5udDFITWNIQU9zNks2TzJXWEpJTkRQRWRFS2h3Zi1YVTVQQl95STV1RWxFRGUyakxn?oc=5" target="_blank" rel="noopener">Hundreds of flights cancelled, thousands delayed as Christmas Eve storm batters the East Coast</a><span class="hl-zh">數百班航班取消、數千班延誤，平安夜風暴侵襲東岸</span><span class="hl-meta">ABC News - Breaking News, Latest News and Videos・12/24</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNVXM1YUFHc1ZrSjlyb09WUUVMYXR5VWxjRW95OVZvdU9qWFNoLVlyS3BGTGgwTV91YUowd3FLWlN4YzlWNU9Ja3ZfampTTGNFc3UzSThXVE8xVFNCak9IcktzS21pM1BWcDB6RzhRZFRXSWhvWS1nYjNJY2NFVkJpZTFrdEFmSURZa0VGQjRLUnE2U3hfWWVWdTdEQm9EZGs?oc=5" target="_blank" rel="noopener">Trump says ‘we’ll figure out’ over the next few weeks whether to take military action against Cuba</a><span class="hl-zh">川普表示，是否對古巴採取軍事行動，「我們會在未來幾週弄清楚」</span><span class="hl-meta">NBC News・12/25</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxORGM0Ym45TlJZQ0I2YlEyYTJuZDQwNnN1TkNlTWt5cWZleVJZN3dNMlNhbXc5UUh1LWNyNmZlLVQzWkdRTHNOclZnZXRpZktWV19xQmhBU2t2bWRHQklhR1htVlNJOWNmemlBbUNkaHhvdE9scTVIMFRzbDlQWmxpRlBoNGwzdURoc1VNMUg5VTlMZUlKRUMtQUJSS1kyei04b1Itcm03b3Q?oc=5" target="_blank" rel="noopener">Downed trees shut down roads across Mass. during Christmas Eve storm</a><span class="hl-zh">平安夜風暴期間，倒下的樹木封閉了麻薩諸塞州各地的道路</span><span class="hl-meta">WCVB・12/25</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOeGNqZ0ltRmw1czcxRjBWUEV6dGd1MzRfaTJ6QzVHcnltYk5QclRReFBkZmpkOUVXZUxvMTJKSVBQalFRNGRWMXlZQVZNTExtTDZFVzk4ZFVUWnRFYlkyUjdKZ0p5LTdka2tsczZvQUdRWkFaN3pVbjA0RGVIMmRqWFBQOUpxSmh1LWw1Q3BROXIweDlw?oc=5" target="_blank" rel="noopener">$100 Million Lawsuit Filed Against Mother of Bend School Shooter</a><span class="hl-zh">針對Bend校園槍手之母提起的1億美元訴訟</span><span class="hl-meta">The New York Times・12/25</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNWlB2MDlRd1RzZVgyMzJEaFBYdkxHVGhLaUhSVTVnZTF5bUU0UGx1VUlRbV9yV09BNGx6bjF4c3BvQXlDNkstb3JrWTRVOFlKNFc5RmNHWFNTRzhDV3g0N01vWVJiczQ3Vzl1UUo2U2J2NkZFNGtNNk8wMFJFZmcxWkptU2FVbTY5bU9aY05uV25XTWppdHdlZ1BSOFp1dk1zMVFCZA?oc=5" target="_blank" rel="noopener">400+ nativity scenes bring wonder and whimsy to one church</a><span class="hl-zh">400多個耶穌誕生場景為一座教堂帶來驚奇與奇想</span><span class="hl-meta">NPR・12/25</span></li>
+</ul>
+  </section>
+
+  <section>
+    <h2>資料來源</h2>
+    <ul class="sources">
+<li><a href="https://www.marketbrief.io.kr/en/brief/2026-12-24" target="_blank" rel="noopener">S&amp;P 500 Tops 7,400 on US-China Truce as Chips Slip on Export Bill</a></li>
+<li><a href="https://www.theboombust.com/post/end-of-day-briefing-thursday-december-24-2026" target="_blank" rel="noopener">End-of-Day Briefing: Thursday, December 24, 2026</a></li>
+<li><a href="https://www.finflashapp.com/trending/stock-market-close-christmas-eve-2026-chip-bill" target="_blank" rel="noopener">How the Stock Market Closed on Christmas Eve as Trump Backs Chip Bill — FinFlash</a></li>
+<li><a href="https://capitalistlabs.com/2026/12/24/market-wrap-december-24-2026/" target="_blank" rel="noopener">Market Wrap for Thursday, December 24, 2026: Stocks Climb on Christmas Eve as Trump Says He Will Sign the Chip Bill</a></li>
+<li><a href="https://now.nesohq.com/2026-12-24/" target="_blank" rel="noopener">Thursday, December 24, 2026</a></li>
+<li><a href="https://marketinteloutlook.com/reports/2026-12-24/" target="_blank" rel="noopener">Thursday Edition — December 24, 2026</a></li>
+<li><a href="https://nrb.bg/en/2026-12-24-us-economy-barometer-us-inflation-hits-three-year-high-as-growth/" target="_blank" rel="noopener">US inflation hits three-year high as growth cracks</a></li>
+<li><a href="https://murmurcast.com/summaries/moody-s-talks-inside-economics/naughty-or-nice-grading-our-forecasts" target="_blank" rel="noopener">Naughty or Nice? Grading Our Forecasts</a></li>
+<li><a href="https://news.google.com/?hl=zh-TW&amp;gl=TW&amp;ceid=TW:zh-Hant" target="_blank" rel="noopener">台灣頭條新聞來源：Google News（台灣）</a></li>
+<li><a href="https://news.google.com/?hl=en-US&amp;gl=US&amp;ceid=US:en" target="_blank" rel="noopener">美國頭條新聞來源：Google News（美國）</a></li>
+    </ul>
+  </section>
+
+  <div class="disclaimer">
+    <p>本頁為 2026-12-25 07:47（台北時間）市場快照，數據以最近交易日收盤與公開來源為準，之後不自動更新；行情可能隨時間變動，請以即時報價為準。</p>
+    <p>內容僅供資訊參考，不構成任何投資建議或買賣邀約。投資有風險，請自行評估並承擔。</p>
+  </div>
+</main>
+</body>
+</html>
